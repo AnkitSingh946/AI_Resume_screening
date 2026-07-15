@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#1e3c72,#2a5298);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:420px;
+            background:white;
+            border-radius:18px;
+            padding:35px;
+            box-shadow:0 15px 35px rgba(0,0,0,.25);
+        }
+
+        h1{
+            text-align:center;
+            color:#1e3c72;
+            margin-bottom:10px;
+        }
+
+        p{
+            text-align:center;
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        .upload-box{
+            border:2px dashed #2a5298;
+            padding:30px;
+            text-align:center;
+            border-radius:12px;
+            margin-bottom:20px;
+            background:#f7faff;
+        }
+
+        input[type=file]{
+            width:100%;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            background:#2a5298;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#1e3c72;
+        }
+
+        .result{
+            margin-top:25px;
+            text-align:center;
+            background:#e8fff0;
+            border-left:5px solid green;
+            padding:15px;
+            border-radius:8px;
+        }
+
+        .score{
+            font-size:35px;
+            color:#008000;
+            font-weight:bold;
+            margin-top:8px;
+        }
+
+        .error{
+            margin-top:25px;
+            text-align:center;
+            background:#fff0f0;
+            border-left:5px solid #cc0000;
+            padding:15px;
+            border-radius:8px;
+            color:#cc0000;
+        }
+
+        .footer{
+            margin-top:20px;
+            text-align:center;
+            color:#888;
+            font-size:13px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Resume Screening</h1>
+
+    <p>Upload your resume to check its match with the job description.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="upload-box">
+            <input type="file" name="resume" accept=".pdf,.docx,.png,.jpg,.jpeg" required>
+        </div>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    {% if error %}
+
+    <div class="error">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+    {% if score %}
+
+    <div class="result">
+        <h3>Resume Match Score</h3>
+        <div class="score">{{score}}%</div>
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+        AI-Powered Resume Screening System
+    </div>
+
+</div>
+
+</body>
+</html>

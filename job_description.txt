@@ -1,0 +1,5 @@
+We are looking for a Software Engineer with experience in Python, 
+Flask, REST APIs, SQL databases, and cloud platforms like AWS. 
+The ideal candidate has 2+ years of experience building web 
+applications, strong problem-solving skills, and familiarity 
+with Git and CI/CD pipelines.
